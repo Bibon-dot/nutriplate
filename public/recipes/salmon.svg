@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFE4E6"/>
+      <stop offset="100%" stop-color="#FECDD3"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#g)"/>
+  <circle cx="400" cy="255" r="145" fill="#ffffff" fill-opacity="0.88" stroke="#BE123C" stroke-opacity="0.25" stroke-width="6"/>
+  <circle cx="400" cy="255" r="108" fill="#BE123C" fill-opacity="0.14"/>
+  <circle cx="365" cy="235" r="24" fill="#BE123C" fill-opacity="0.55"/>
+  <circle cx="430" cy="245" r="30" fill="#BE123C" fill-opacity="0.4"/>
+  <circle cx="395" cy="290" r="22" fill="#BE123C" fill-opacity="0.65"/>
+  <text x="400" y="465" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="700" fill="#1C1917">Herb Roasted Salmon</text>
+  <text x="400" y="505" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#BE123C">Nordic - Seafood</text>
+</svg>

@@ -1,0 +1,68 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               String         @id @default(cuid())
+  email            String         @unique
+  name             String
+  passwordHash     String
+  dailyCalorieGoal Int            @default(2000)
+  createdAt        DateTime       @default(now())
+  sessions         Session[]
+  savedRecipes     SavedRecipe[]
+  mealPlanItems    MealPlanItem[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+model SavedRecipe {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mealId    String
+  title     String
+  category  String
+  area      String
+  thumbnail String
+  calories  Int
+  proteinG  Int
+  carbsG    Int
+  fatG      Int
+  createdAt DateTime @default(now())
+
+  @@unique([userId, mealId])
+  @@index([userId])
+}
+
+model MealPlanItem {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  dayOfWeek String
+  mealType  String
+  mealId    String
+  title     String
+  thumbnail String
+  calories  Int
+  proteinG  Int
+  carbsG    Int
+  fatG      Int
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
