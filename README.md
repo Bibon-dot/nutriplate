@@ -30,7 +30,7 @@ NutriPlate is a full-stack recipe discovery, ingredient nutrition lookup, and we
 1. Clone the repository and enter the project directory:
 
    ```bash
-   git clone <your-repo-url>
+   git clone https://github.com/Bibon-dot/nutriplate.git
    cd nutriplate
    ```
 
